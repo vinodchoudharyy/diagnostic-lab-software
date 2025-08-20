@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Info</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .video-container {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .video-container video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      z-index: -1;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    }
+
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: left;
+      color: white;
+      background: rgba(0,0,0,0.55);
+      padding: 25px;
+      border-radius: 12px;
+      max-width: 800px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      color: #ffd700;
+    }
+
+    h4 {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="video-container">
+    <video autoplay loop muted playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="content">
+      <h1>What is the HbA1c Test?</h1>
+      <h4>
+        The HbA1c test measures the amount of glucose (sugar) that has attached 
+        to hemoglobin, a protein in red blood cells that carries oxygen.  
+        Since red blood cells have a lifespan of about 120 days, the test reflects 
+        your average blood sugar levels over the past 2-3 months.
+      </h4>
+
+      <h1>What is TSH?</h1>
+      <h4>
+        TSH stands for Thyroid Stimulating Hormone.  
+        It is produced by the pituitary gland, a small gland at the base of the brain.  
+        TSH stimulates the thyroid gland to produce and release thyroid hormones, T3 and T4.  
+        These thyroid hormones play a vital role in regulating metabolism, affecting 
+        heart rate, digestion, weight, and mood.
+      </h4>
+    </div>
+  </div>
+</body>
+</html>

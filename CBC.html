@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CBC Test Report</title>
+<style>
+  :root{
+    --brand:#0ea5e9; --ok:#16a34a; --warn:#dc2626; --muted:#64748b; --paper:#ffffff; --bg:#f8fafc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Poppins,Arial,sans-serif;color:#0f172a;padding:24px}
+  .sheet{max-width:900px;margin:auto;background:var(--paper);border-radius:16px;box-shadow:0 10px 25px rgba(2,6,23,.08);overflow:hidden}
+  .header{display:flex;gap:16px;align-items:center;padding:20px 24px;background:linear-gradient(180deg,#e0f2fe,transparent)}
+  .logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#38bdf8,#0ea5e9);display:grid;place-items:center;color:#fff;font-weight:800}
+  .title h1{margin:0;font-size:22px}
+  .title small{color:var(--muted)}
+  .bar{height:1px;background:#e2e8f0}
+  .section{padding:18px 24px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .field input,.field select{width:100%;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;outline:none}
+  .field input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #93c5fd33}
+  table{width:100%;border-collapse:collapse;margin-top:10px;border:1px solid #e5e7eb}
+  th,td{padding:12px 10px;border-bottom:1px solid #e5e7eb;text-align:center}
+  th{background:#f1f5f9;font-weight:600}
+  tbody tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .ok{background:#dcfce7;color:#166534}
+  .hi{background:#fee2e2;color:#991b1b}
+  .lo{background:#e0e7ff;color:#3730a3}
+  .muted{color:var(--muted);font-size:12px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .btn{border:none;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:#f1f5f9}
+  .note{padding:10px 12px;border:1px dashed #e5e7eb;border-radius:12px;background:#f8fafc;font-size:13px;color:#334155}
+  .footer{display:flex;justify-content:space-between;gap:16px;margin-top:16px;color:#334155}
+  .sign{height:70px;border:1px dashed #cbd5e1;border-radius:10px}
+  .print-hint{margin-top:8px;text-align:center}
+  @media (max-width:720px){.grid{grid-template-columns:1fr 1fr}.header{flex-direction:column;align-items:flex-start}}
+  @media print{
+    body{padding:0;background:#fff}
+    .sheet{box-shadow:none;border-radius:0}
+    .btn,.actions,.print-hint{display:none!important}
+    .header{background:#fff}
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">LAB</div>
+      <div class="title">
+        <h1>Diagnostic Lab — CBC Test Report</h1>
+        <small>Complete Blood Count with auto High/Low flags</small>
+      </div>
+    </div>
+    <div class="bar"></div>
+
+    <!-- Patient Info -->
+    <div class="section">
+      <h3 style="margin:0 0 10px 0;">Patient Information</h3>
+      <div class="grid">
+        <div class="field"><label>Patient Name</label><input id="p_name" type="text" placeholder="Full name"></div>
+        <div class="field"><label>Age</label><input id="p_age" type="number" min="0" placeholder="Years"></div>
+        <div class="field"><label>Gender</label>
+          <select id="p_gender" onchange="updateAll()">
+            <option value="">Select</option><option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Date</label><input id="p_date" type="date"></div>
+      </div>
+    </div>
+
+    <!-- Test Table -->
+    <div class="section">
+      <h3 style="margin:0 0 10px 0;">Test Results</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left">Parameter</th>
+            <th>Result</th>
+            <th>Reference Range</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:left">Hemoglobin (g/dL)</td>
+            <td><input id="hb" type="number" step="0.1" oninput="updateAll()" placeholder="e.g., 14.5"></td>
+            <td id="hb_range">—</td>
+            <td id="hb_s"></td>
+          </tr>
+          <tr>
+            <td style="text-align:left">WBC Count (/µL)</td>
+            <td><input id="wbc" type="number" step="1" oninput="updateAll()" placeholder="e.g., 7600"></td>
+            <td>4,000 – 11,000</td>
+            <td id="wbc_s"></td>
+          </tr>
+          <tr>
+            <td style="text-align:left">Platelets (/µL)</td>
+            <td><input id="plt" type="number" step="1000" oninput="updateAll()" placeholder="e.g., 250000"></td>
+            <td>150,000 – 450,000</td>
+            <td id="plt_s"></td>
+          </tr>
+          <tr>
+            <td style="text-align:left">RBC Count (×10⁶/µL)</td>
+            <td><input id="rbc" type="number" step="0.01" oninput="updateAll()" placeholder="e.g., 5.1"></td>
+            <td>4.5 – 5.9</td>
+            <td id="rbc_s"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note" style="margin-top:12px">
+        <strong>Notes:</strong> Hemoglobin reference range depends on gender (Adult: Male 13–17 g/dL, Female 12–15 g/dL). Ranges are general references; clinical context matters.
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="updateAll()">Calculate / Refresh</button>
+        <button class="btn btn-ghost" onclick="clearForm()">Clear</button>
+        <button class="btn btn-ghost" onclick="window.print()">Print</button>
+      </div>
+
+      <div class="print-hint muted">Tip: Print to PDF to save a copy.</div>
+
+      <!-- Footer / Sign -->
+      <div class="footer section">
+        <div style="flex:1">
+          <div>Lab Technician / Authorized Sign</div>
+          <div class="sign"></div>
+        </div>
+        <div style="flex:1">
+          <div>Doctor Remarks</div>
+          <div class="sign"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const $ = (id)=>document.getElementById(id);
+
+  function tag(status){
+    if(status==='OK') return '<span class="tag ok">Normal</span>';
+    if(status==='HI') return '<span class="tag hi">High</span>';
+    if(status==='LO') return '<span class="tag lo">Low</span>';
+    return '<span class="tag">'+status+'</span>';
+  }
+
+  function setStatus(id, html){ document.getElementById(id).innerHTML = html || ''; }
+
+  function toNum(v){ const n = parseFloat(v); return Number.isFinite(n) ? n : null; }
+
+  function getHbRange(){
+    const g = $('p_gender').value?.toLowerCase();
+    if(g === 'female') return {low:12, high:15, label:'12 – 15'};
+    if(g === 'male')   return {low:13, high:17, label:'13 – 17'};
+    // If Other/blank, show a combined adult reference band
+    return {low:12, high:17, label:'12 – 17 (adult)'};
+  }
+
+  function updateAll(){
+    // Update date if empty
+    if(!$('p_date').value) setToday();
+
+    // Update dynamic HB range label
+    const hbRef = getHbRange();
+    $('hb_range').textContent = hbRef.label;
+
+    const hb  = toNum($('hb').value);
+    const wbc = toNum($('wbc').value);
+    const plt = toNum($('plt').value);
+    const rbc = toNum($('rbc').value);
+
+    // Hemoglobin status
+    if(hb!=null){
+      if(hb < hbRef.low) setStatus('hb_s', tag('LO'));
+      else if(hb > hbRef.high) setStatus('hb_s', tag('HI'));
+      else setStatus('hb_s', tag('OK'));
+    } else setStatus('hb_s','');
+
+    // WBC 4000–11000
+    if(wbc!=null){
+      if(wbc < 4000) setStatus('wbc_s', tag('LO'));
+      else if(wbc > 11000) setStatus('wbc_s', tag('HI'));
+      else setStatus('wbc_s', tag('OK'));
+    } else setStatus('wbc_s','');
+
+    // Platelets 150000–450000
+    if(plt!=null){
+      if(plt < 150000) setStatus('plt_s', tag('LO'));
+      else if(plt > 450000) setStatus('plt_s', tag('HI'));
+      else setStatus('plt_s', tag('OK'));
+    } else setStatus('plt_s','');
+
+    // RBC 4.5–5.9 (×10^6/µL)
+    if(rbc!=null){
+      if(rbc < 4.5) setStatus('rbc_s', tag('LO'));
+      else if(rbc > 5.9) setStatus('rbc_s', tag('HI'));
+      else setStatus('rbc_s', tag('OK'));
+    } else setStatus('rbc_s','');
+  }
+
+  function clearForm(){
+    ['hb','wbc','plt','rbc','p_name','p_age','p_gender','p_date'].forEach(id=>{
+      const el = $(id); if(el) el.value = '';
+    });
+    ['hb_s','wbc_s','plt_s','rbc_s'].forEach(id=> setStatus(id,''));
+    $('hb_range').textContent = '—';
+    setToday();
+  }
+
+  function setToday(){
+    const d = new Date();
+    $('p_date').value = d.toISOString().slice(0,10);
+  }
+
+  window.addEventListener('DOMContentLoaded', ()=>{ setToday(); });
+</script>
+</body>
+</html>

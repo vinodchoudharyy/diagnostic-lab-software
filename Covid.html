@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Covid Test Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f9f9f9;
+    }
+    .report-container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    .patient-info, .test-results {
+      margin-bottom: 20px;
+    }
+    .patient-info label, .test-results label {
+      display: inline-block;
+      width: 120px;
+      font-weight: bold;
+    }
+    .patient-info input, .test-results input {
+      width: 200px;
+      padding: 5px;
+      margin: 5px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    table, th, td {
+      border: 1px solid #666;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background: #2c3e50;
+      color: #fff;
+    }
+    .print-btn {
+      display: block;
+      margin: 20px auto 0;
+      padding: 10px 25px;
+      font-size: 16px;
+      background: #27ae60;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .print-btn:hover {
+      background: #219150;
+    }
+    @media print {
+      .print-btn {
+        display: none;
+      }
+      body {
+        background: #fff;
+        margin: 0;
+      }
+      .report-container {
+        border: none;
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="report-container">
+    <h2>Covid Test Report</h2>
+    
+    <div class="patient-info">
+      <label>Name:</label><input type="text" placeholder="Enter Name"><br>
+      <label>Age:</label><input type="text" placeholder="Enter Age"><br>
+      <label>Gender:</label><input type="text" placeholder="Enter Gender"><br>
+      <label>Report Date:</label><input type="date"><br>
+    </div>
+    
+    <div class="test-results">
+      <table>
+        <tr>
+          <th>Test</th>
+          <th>Result</th>
+          <th>Reference</th>
+        </tr>
+        <tr>
+          <td>RTPCR</td>
+          <td><input type="text" placeholder="Positive / Negative"></td>
+          <td>Positive / Negative</td>
+        </tr>
+        <tr>
+          <td>Antigen</td>
+          <td><input type="text" placeholder="Positive / Negative"></td>
+          <td>Positive / Negative</td>
+        </tr>
+      </table>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Print Report</button>
+  </div>
+</body>
+</html>

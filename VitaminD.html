@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vitamin D Report</title>
+  <style>
+    body {font-family: Arial; background:#f8f9fa; padding:30px;}
+    .report {max-width:600px; margin:auto; background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+    h2 {text-align:center; color:#ff9800;}
+    table {width:100%; border-collapse:collapse; margin-top:20px;}
+    th,td {border:1px solid #ddd; padding:12px; text-align:center;}
+    th {background:#ff9800; color:white;}
+    button {margin-top:20px; padding:10px 20px; background:#28a745; color:white; border:none; border-radius:6px;}
+    button:hover {background:#218838;}
+  </style>
+</head>
+<body>
+  <div class="report" id="report">
+    <h2>Vitamin D Report</h2>
+    <table>
+      <tr>
+        <th>Test</th>
+        <th>Normal Range</th>
+      </tr>
+      <tr>
+        <td>Vitamin D3</td>
+        <td>30 – 100 ng/mL</td>
+      </tr>
+    </table>
+    <center><button onclick="downloadPDF()">Download PDF</button></center>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    async function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF();
+      await pdf.html(document.getElementById("report"), {
+        callback: pdf => pdf.save("Vitamin_D_Report.pdf")
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login - Diagnostic Lab Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url('https://cdni.iconscout.com/illustration/premium/thumb/healthcare-laboratory-4489847-3733102.png') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .login-box {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      width: 380px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 1s ease-in-out;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .login-box .icon {
+      position: absolute;
+      top: -40px;
+      left: calc(50% - 40px);
+      background-color: #28c7d8;
+      border-radius: 50%;
+      padding: 20px;
+      color: #fff;
+      font-size: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 12px;
+      background-color: #28c7d8;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .btn-login:hover {
+      background-color: #1ab3c4;
+    }
+
+    .options {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .options a {
+      color: #28c7d8;
+      text-decoration: none;
+    }
+
+    .options a:hover {
+      text-decoration: underline;
+    }
+
+    .social-icons {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .social-icons a {
+      color: #28c7d8;
+      margin: 0 10px;
+      font-size: 20px;
+      transition: 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #1ab3c4;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <div class="icon"><i class="fas fa-microscope"></i></div>
+    <h2> Diagnostic Lab</h2>
+    <h2>Admin Login</h2>
+    <form onsubmit="handleLogin(event)">
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter Username" required>
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter Password" required>
+      </div>
+      <button class="btn-login" type="submit">Login</button>
+      <div class="options">
+     <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+
+<script>
+  function forgotPassword() {
+    alert("Please contact Diagnostic Lab admin to reset your password.");
+  }
+</script>
+
+
+        <h3>Developer Vinod Choudhary</h3>
+        <h5>9929616040</h5>
+      </div>
+    </form>
+    <div class="social-icons">
+      <a href="https://instagram.com/vinodchoudh4ry" target="_blank"><i class="fab fa-instagram"></i></a>
+
+      <a href="https://www.linkedin.com/in/vinod-choudhary-983275270?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      // Dummy credentials (replace with real authentication logic)
+      if (username === 'admin' && password === 'admin123') {
+        window.location.href = 'dashboard.html'; // Redirect to dashboard page
+      } else {
+        alert('Invalid username or password');
+      }
+    }
+  </script>
+</body>
+</html>

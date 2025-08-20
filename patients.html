@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patients - Diagnostic Lab</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .menu {
+      width: 250px;
+      background: #1e3c72;
+      color: white;
+      min-height: 100vh;
+      padding-top: 20px;
+      position: fixed;
+      transition: width 0.3s;
+    }
+    .menu a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+    }
+    .menu a button {
+      width: 100%;
+      background: none;
+      border: none;
+      color: white;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 10px 0;
+    }
+    .menu a:hover {
+      background: #2a5298;
+    }
+
+    /* Content */
+    .content {
+      margin-left: 250px;
+      padding: 20px;
+      flex: 1;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f4f4f4;
+      padding: 15px 20px;
+      border-radius: 8px;
+    }
+    .header h2 {
+      margin: 0;
+    }
+    .btn {
+      background: #1e3c72;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #2a5298;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table th, table td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+    table th {
+      background: #1e3c72;
+      color: white;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: 400px;
+    }
+    .modal-content h3 {
+      margin-top: 0;
+    }
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .close {
+      float: right;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu {
+        width: 60px;
+      }
+      .menu a button {
+        font-size: 0;
+      }
+      .menu a button i {
+        font-size: 20px;
+      }
+      .content {
+        margin-left: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="menu" id="sidebar">
+    <a href="dashboard.html"><button><i class="fa-solid fa-gauge"></i> Dashboard</button></a>
+    <a href="master-info.html"><button><i class="fa-solid fa-database"></i> Master Information</button></a>
+    <a href="patients.html"><button><i class="fa-solid fa-user"></i> Patients</button></a>
+    <a href="tests.html"><button><i class="fa-solid fa-vials"></i> Tests</button></a>
+    <a href="hp-report.html"><button><i class="fa-solid fa-file-medical"></i> H.P. Report</button></a>
+    <a href="billing.html"><button><i class="fa-solid fa-money-bill"></i> Billing</button></a>
+    <a href="reporting-doctor.html"><button><i class="fa-solid fa-user-doctor"></i> Reporting Doctor</button></a>
+    <a href="settings.html"><button><i class="fa-solid fa-gear"></i> Settings</button></a>
+    <a href="logout.html"><button><i class="fa-solid fa-right-from-bracket"></i> Logout</button></a>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="header">
+      <h2>Patients</h2>
+      <button class="btn" onclick="openModal()">+ Add Patient</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Patient Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Contact</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="patientTable">
+        <tr>
+          <td>1</td>
+          <td>Rahul Sharma</td>
+          <td>32</td>
+          <td>Male</td>
+          <td>9876543210</td>
+          <td><button class="btn">Edit</button></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Priya Verma</td>
+          <td>28</td>
+          <td>Female</td>
+          <td>9876501234</td>
+          <td><button class="btn">Edit</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal for Add Patient -->
+  <div class="modal" id="patientModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>Add Patient</h3>
+      <input type="text" id="pname" placeholder="Patient Name">
+      <input type="number" id="page" placeholder="Age">
+      <input type="text" id="pgender" placeholder="Gender">
+      <input type="text" id="pcontact" placeholder="Contact Number">
+      <button class="btn" onclick="addPatient()">Save</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('patientModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('patientModal').style.display = 'none';
+    }
+    function addPatient() {
+      const name = document.getElementById("pname").value;
+      const age = document.getElementById("page").value;
+      const gender = document.getElementById("pgender").value;
+      const contact = document.getElementById("pcontact").value;
+
+      if(name && age && gender && contact){
+        const table = document.getElementById("patientTable");
+        const row = table.insertRow();
+        row.innerHTML = `
+          <td>${table.rows.length}</td>
+          <td>${name}</td>
+          <td>${age}</td>
+          <td>${gender}</td>
+          <td>${contact}</td>
+          <td><button class="btn">Edit</button></td>
+        `;
+        closeModal();
+      } else {
+        alert("Please fill all fields");
+      }
+    }
+  </script>
+</body>
+</html>

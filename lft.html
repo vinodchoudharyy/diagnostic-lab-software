@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LFT Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f9f9f9;
+    }
+    .report-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 8px rgba(0,0,0,0.2);
+      max-width: 800px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      text-decoration: underline;
+    }
+    .patient-info {
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+    .patient-info label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .patient-info input {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      border: 1px solid #000;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #f0f0f0;
+    }
+    .footer {
+      margin-top: 40px;
+      text-align: right;
+      font-style: italic;
+    }
+    .print-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background: #007BFF;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    @media print {
+      .print-btn { display: none; }
+      body { background: #fff; margin: 0; }
+      .report-container { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="report-container">
+  <h2>Liver Function Test (LFT) Report</h2>
+
+  <!-- Patient Info -->
+  <div class="patient-info">
+    <div>
+      <label for="pname">Patient Name:</label>
+      <input type="text" id="pname" placeholder="Enter name">
+    </div>
+    <div>
+      <label for="age">Age:</label>
+      <input type="text" id="age" placeholder="Enter age">
+    </div>
+    <div>
+      <label for="gender">Gender:</label>
+      <input type="text" id="gender" placeholder="Enter gender">
+    </div>
+    <div>
+      <label for="rdate">Report Date:</label>
+      <input type="date" id="rdate">
+    </div>
+  </div>
+
+  <!-- Test Results -->
+  <table>
+    <tr>
+      <th>Test</th>
+      <th>Result</th>
+      <th>Normal Range</th>
+    </tr>
+    <tr>
+      <td>SGPT (ALT)</td>
+      <td><input type="text" placeholder="Enter value"></td>
+      <td>&lt; 45 U/L</td>
+    </tr>
+    <tr>
+      <td>SGOT (AST)</td>
+      <td><input type="text" placeholder="Enter value"></td>
+      <td>&lt; 40 U/L</td>
+    </tr>
+    <tr>
+      <td>Bilirubin</td>
+      <td><input type="text" placeholder="Enter value"></td>
+      <td>0.3 – 1.2 mg/dL</td>
+    </tr>
+    <tr>
+      <td>Albumin</td>
+      <td><input type="text" placeholder="Enter value"></td>
+      <td>3.5 – 5.0 g/dL</td>
+    </tr>
+  </table>
+
+  <!-- Doctor Footer -->
+  <div class="footer">
+    Doctor Name: __________________ <br><br>
+    Signature: _____________________
+  </div>
+
+</div>
+
+<!-- Print Button -->
+<button class="print-btn" onclick="window.print()">🖨️ Print Report</button>
+
+</body>
+</html>

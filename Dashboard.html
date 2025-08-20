@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DIAGNOSTIC LAB 🔬</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url('/photo-1622547748225-3fc4abd2cca0.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 i {
+      color: #ff4b4b;
+    }
+
+    /* Hamburger for mobile */
+    .menu-toggle {
+      display: none;
+      font-size: 22px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      padding: 8px 30px 8px 12px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+    }
+
+    .search-box i {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #666;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Sidebar */
+    .menu {
+      width: 250px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      border-right: 3px solid #ff4b4b;
+      transition: transform 0.3s ease;
+    }
+
+    .menu a button {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 16px;
+      border: 2px solid #ff4b4b;
+      background-color: white;
+      color: #ff4b4b;
+      cursor: pointer;
+      font-weight: bold;
+      text-align: left;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .menu a button:hover {
+      background-color: #ff4b4b;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .menu a button i {
+      margin-right: 10px;
+    }
+
+    /* Content Area */
+    .content {
+      flex: 1;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.8);
+      overflow-y: auto;
+    }
+
+    .content h2 {
+      margin-top: 0;
+      color: #ff4b4b;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    /* -------- Responsive -------- */
+    @media (max-width: 900px) {
+      .main-container {
+        flex-direction: column;
+      }
+      .menu {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        height: 100%;
+        transform: translateX(-100%);
+        z-index: 1000;
+      }
+      .menu.active {
+        transform: translateX(0);
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .content {
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      header h1 {
+        font-size: 16px;
+      }
+      .menu a button {
+        font-size: 14px;
+        padding: 10px;
+      }
+      .search-box input {
+        width: 140px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <button class="menu-toggle" onclick="toggleMenu()"><i class="fa fa-bars"></i></button>
+    <h1><i class="fa-solid fa-flask-vial"></i> Diagnostic Lab</h1>
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+      <i class="fa fa-search"></i>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    
+    <!-- Sidebar Menu -->
+    <div class="menu" id="sidebar">
+      <a href="dashboard.html"><button><i class="fa-solid fa-gauge"></i> Dashboard</button></a>
+      <a href="master-info.html"><button><i class="fa-solid fa-database"></i> Master Information</button></a>
+      <a href="patients.html"><button><i class="fa-solid fa-user"></i> Patients</button></a>
+      <a href="hp-report.html"><button><i class="fa-solid fa-vials"></i> Tests</button></a>
+      <a href="hp-report.html"><button><i class="fa-solid fa-file-medical"></i> H.P. Report</button></a>
+      <a href="billing.html"><button><i class="fa-solid fa-money-bill"></i> Billing</button></a>
+      <a href="reporting-doctor.html"><button><i class="fa-solid fa-user-doctor"></i> Reporting Doctor</button></a>
+      <a href="settings.html"><button><i class="fa-solid fa-gear"></i> Settings</button></a>
+      <a href="logout.html"><button><i class="fa-solid fa-right-from-bracket"></i> Logout</button></a>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <h2>Welcome to Diagnostic Lab 🔬</h2>
+      <p>Yahan aap Patient Records manage kar sakte ho, Tests aur Reports dekh sakte ho, Billing generate kar sakte ho aur Doctors ki reporting maintain kar sakte ho.</p>
+      <p>Sidebar se koi bhi section choose karke access karein.</p>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Diagnostic Lab Software | Developed by Vinod Choudhary
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>

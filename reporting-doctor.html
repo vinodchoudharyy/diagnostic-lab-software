@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H.P. Report Entry</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    body {
+      background-color: #f8d7da;
+      font-family: Arial, sans-serif;
+    }
+    .form-container {
+      background-color: #fff;
+      width: 600px;
+      margin: 40px auto;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+    .row div {
+      flex: 1;
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+    }
+    .save-btn { background-color: #28a745; }
+    .download-btn { background-color: #007bff; }
+    .cancel-btn { background-color: #dc3545; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>H.P. Report Entry</h2>
+    <div class="row">
+      <div>
+        <label>Computer Code</label>
+        <input type="text" id="code" readonly />
+      </div>
+      <div>
+        <label>Date</label>
+        <input type="text" id="date" readonly />
+      </div>
+      <div>
+        <label>Time</label>
+        <input type="text" id="time" readonly />
+      </div>
+    </div>
+    <label>Name</label>
+    <input type="text" id="name" />
+    <div class="row">
+      <div>
+        <label>Age</label>
+        <input type="number" id="age" />
+      </div>
+      <div>
+        <label>Sex</label>
+        <select id="sex">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <label>Ref By</label>
+    <input type="text" id="refby" />
+    <label>Report Details</label>
+    <textarea id="report" rows="4"></textarea>
+    <div class="buttons">
+      <button class="save-btn" onclick="saveData()">Save</button>
+      <button class="download-btn" onclick="downloadExcel()">Download Report</button>
+      <button class="cancel-btn" onclick="clearForm()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    const codeField = document.getElementById("code");
+    const dateField = document.getElementById("date");
+    const timeField = document.getElementById("time");
+
+    function updateDateTime() {
+      const now = new Date();
+      codeField.value = Math.floor(Math.random() * 9000 + 1000);
+      dateField.value = now.toLocaleDateString();
+      timeField.value = now.toLocaleTimeString();
+    }
+
+    setInterval(updateDateTime, 1000);
+
+    const savedData = [];
+
+    function saveData() {
+      const data = {
+        Code: codeField.value,
+        Date: dateField.value,
+        Time: timeField.value,
+        Name: document.getElementById("name").value,
+        Age: document.getElementById("age").value,
+        Sex: document.getElementById("sex").value,
+        RefBy: document.getElementById("refby").value,
+        Report: document.getElementById("report").value,
+      };
+      savedData.push(data);
+      alert("Report Saved Successfully!");
+      clearForm();
+    }
+
+    function downloadExcel() {
+      if (savedData.length === 0) {
+        alert("No data to download!");
+        return;
+      }
+      const ws = XLSX.utils.json_to_sheet(savedData);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "H.P. Reports");
+      XLSX.writeFile(wb, "HP_Report.xlsx");
+    }
+
+    function clearForm() {
+      document.getElementById("name").value = "";
+      document.getElementById("age").value = "";
+      document.getElementById("sex").value = "Male";
+      document.getElementById("refby").value = "";
+      document.getElementById("report").value = "";
+    }
+  </script>
+</body>
+</html>

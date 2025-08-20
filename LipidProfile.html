@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lipid Profile Report</title>
+<style>
+  :root{
+    --brand:#0ea5e9; --ok:#16a34a; --warn:#dc2626; --muted:#64748b; --paper:#ffffff; --bg:#f8fafc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Poppins,Arial,sans-serif;color:#0f172a;padding:24px}
+  .sheet{max-width:900px;margin:auto;background:var(--paper);border-radius:16px;box-shadow:0 10px 25px rgba(2,6,23,.08);overflow:hidden}
+  .header{display:flex;gap:16px;align-items:center;padding:20px 24px;background:linear-gradient(180deg,#e0f2fe,transparent)}
+  .logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#38bdf8,#0ea5e9);display:grid;place-items:center;color:#fff;font-weight:800}
+  .title h1{margin:0;font-size:22px}
+  .title small{color:var(--muted)}
+  .bar{height:1px;background:#e2e8f0}
+  .section{padding:18px 24px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .field input, .field select{
+    width:100%;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;outline:none
+  }
+  .field input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #93c5fd33}
+  table{width:100%;border-collapse:collapse;margin-top:10px;border:1px solid #e5e7eb}
+  th,td{padding:12px 10px;border-bottom:1px solid #e5e7eb;text-align:center}
+  th{background:#f1f5f9;font-weight:600}
+  tbody tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .ok{background:#dcfce7;color:#166534}
+  .hi{background:#fee2e2;color:#991b1b}
+  .lo{background:#e0e7ff;color:#3730a3}
+  .muted{color:var(--muted);font-size:12px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .btn{border:none;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:#f1f5f9}
+  .note{padding:10px 12px;border:1px dashed #e5e7eb;border-radius:12px;background:#f8fafc;font-size:13px;color:#334155}
+  .footer{display:flex;justify-content:space-between;gap:16px;margin-top:16px;color:#334155}
+  .sign{height:70px;border:1px dashed #cbd5e1;border-radius:10px}
+  .print-hint{margin-top:8px;text-align:center}
+  @media (max-width:720px){
+    .grid{grid-template-columns:1fr 1fr}
+    .header{flex-direction:column;align-items:flex-start}
+  }
+  /* Print styles */
+  @media print{
+    body{padding:0;background:#fff}
+    .sheet{box-shadow:none;border-radius:0}
+    .btn,.actions,.print-hint{display:none!important}
+    .header{background:#fff}
+    .note{border-color:#e5e7eb}
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">LAB</div>
+      <div class="title">
+        <h1>Diagnostic Lab — Lipid Profile Report</h1>
+        <small>Comprehensive lipid panel with auto-calculated indices</small>
+      </div>
+    </div>
+    <div class="bar"></div>
+
+    <!-- Patient Info -->
+    <div class="section">
+      <h3 style="margin:0 0 10px 0;">Patient Information</h3>
+      <div class="grid">
+        <div class="field"><label>Patient Name</label><input id="p_name" type="text" placeholder="Full name"></div>
+        <div class="field"><label>Age</label><input id="p_age" type="number" min="0" placeholder="Years"></div>
+        <div class="field"><label>Gender</label>
+          <select id="p_gender">
+            <option value="">Select</option><option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Date</label><input id="p_date" type="date"></div>
+      </div>
+    </div>
+
+    <!-- Test Table -->
+    <div class="section">
+      <h3 style="margin:0 0 10px 0;">Test Results (mg/dL)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left">Test</th>
+            <th>Result</th>
+            <th>Reference Range</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr>
+            <td style="text-align:left">Total Cholesterol</td>
+            <td><input id="tc" type="number" step="0.1" oninput="updateAll()" placeholder="e.g., 170"></td>
+            <td>&lt; 200</td>
+            <td id="tc_s"></td>
+          </tr>
+          <tr>
+            <td style="text-align:left">HDL Cholesterol</td>
+            <td><input id="hdl" type="number" step="0.1" oninput="updateAll()" placeholder="e.g., 48"></td>
+            <td>&gt; 40</td>
+            <td id="hdl_s"></td>
+          </tr>
+          <tr>
+            <td style="text-align:left">Triglycerides</td>
+            <td><input id="tg" type="number" step="0.1" oninput="updateAll()" placeholder="e.g., 130"></td>
+            <td>&lt; 150</td>
+            <td id="tg_s"></td>
+          </tr>
+          <tr>
+            <td style="text-align:left">LDL Cholesterol <span class="muted">(auto if blank)</span></td>
+            <td><input id="ldl" type="number" step="0.1" oninput="updateAll()" placeholder="e.g., 100"></td>
+            <td>&lt; 130</td>
+            <td id="ldl_s"></td>
+          </tr>
+          <tr>
+            <td style="text-align:left">TC/HDL Ratio <span class="muted">(calc)</span></td>
+            <td><input id="ratio" type="text" readonly></td>
+            <td>&le; 5 (desirable)</td>
+            <td id="ratio_s"></td>
+          </tr>
+          <tr>
+            <td style="text-align:left">Non-HDL Cholesterol <span class="muted">(calc)</span></td>
+            <td><input id="nonhdl" type="text" readonly></td>
+            <td>&lt; 160 (general)</td>
+            <td id="nonhdl_s"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note" style="margin-top:12px">
+        <strong>Notes:</strong> LDL auto-calculate uses Friedewald formula: LDL = TC − HDL − (TG / 5). Formula not valid if TG ≥ 400 mg/dL.  
+        Reference ranges are general adult targets; clinical interpretation should consider patient context.
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="updateAll()">Calculate / Refresh</button>
+        <button class="btn btn-ghost" onclick="clearForm()">Clear</button>
+        <button class="btn btn-ghost" onclick="window.print()">Print</button>
+      </div>
+
+      <div class="print-hint muted">Tip: Print to PDF to save a copy.</div>
+
+      <!-- Footer / Sign -->
+      <div class="footer section">
+        <div style="flex:1">
+          <div>Lab Technician / Authorized Sign</div>
+          <div class="sign"></div>
+        </div>
+        <div style="flex:1">
+          <div>Doctor Remarks</div>
+          <div class="sign"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const $ = (id)=>document.getElementById(id);
+
+  function tag(status){
+    if(status==='OK') return '<span class="tag ok">Normal</span>';
+    if(status==='HI') return '<span class="tag hi">High</span>';
+    if(status==='LO') return '<span class="tag lo">Low</span>';
+    return '<span class="tag">'+status+'</span>';
+  }
+
+  function setStatus(id, val){
+    document.getElementById(id).innerHTML = val || '';
+  }
+
+  function toNum(v){
+    const n = parseFloat(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function evaluate(){
+    const tc  = toNum($('tc').value);
+    const hdl = toNum($('hdl').value);
+    const tg  = toNum($('tg').value);
+    let ldl   = toNum($('ldl').value);
+
+    // Auto-calc LDL if empty and inputs present & TG < 400
+    if((ldl===null || $('ldl').value==='') && tc!=null && hdl!=null && tg!=null && tg<400){
+      ldl = +(tc - hdl - (tg/5)).toFixed(1);
+      $('ldl').value = ldl;
+    }
+
+    // Calc TC/HDL and Non-HDL
+    const ratio = (tc!=null && hdl!=null && hdl>0) ? +(tc/hdl).toFixed(2) : null;
+    $('ratio').value = ratio ?? '';
+
+    const nonhdl = (tc!=null && hdl!=null) ? +(tc - hdl).toFixed(1) : null;
+    $('nonhdl').value = nonhdl ?? '';
+
+    // Status vs ranges
+    if(tc!=null) setStatus('tc_s',  tc<200 ? tag('OK') : tag('HI')); else setStatus('tc_s','');
+    if(hdl!=null) setStatus('hdl_s', hdl>40 ? tag('OK') : tag('LO')); else setStatus('hdl_s','');
+    if(tg!=null) setStatus('tg_s',  tg<150 ? tag('OK') : tag('HI')); else setStatus('tg_s','');
+    if(ldl!=null) setStatus('ldl_s', ldl<130 ? tag('OK') : tag('HI')); else setStatus('ldl_s','');
+    if(ratio!=null) setStatus('ratio_s', ratio<=5 ? tag('OK') : tag('HI')); else setStatus('ratio_s','');
+    if(nonhdl!=null) setStatus('nonhdl_s', nonhdl<160 ? tag('OK') : tag('HI')); else setStatus('nonhdl_s','');
+
+    // Warn if formula invalid
+    if(tg!=null && tg>=400){
+      setStatus('ldl_s','<span class="tag hi">Invalid (TG ≥ 400)</span>');
+    }
+  }
+
+  function updateAll(){ evaluate(); }
+
+  function clearForm(){
+    ['tc','hdl','tg','ldl','ratio','nonhdl','p_name','p_age','p_gender','p_date'].forEach(id=>{
+      const el = $(id);
+      if(el){ el.value = ''; }
+    });
+    ['tc_s','hdl_s','tg_s','ldl_s','ratio_s','nonhdl_s'].forEach(id=> setStatus(id,''));
+    setToday();
+  }
+
+  function setToday(){
+    const d = new Date();
+    const iso = d.toISOString().slice(0,10);
+    $('p_date').value = iso;
+  }
+
+  // init
+  window.addEventListener('DOMContentLoaded', ()=>{
+    setToday();
+  });
+</script>
+</body>
+</html>

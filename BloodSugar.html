@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medical Test Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+    .report-container {
+      width: 80%;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .patient-info {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .patient-info input {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #f0f0f0;
+    }
+    input.test-value {
+      border: none;
+      text-align: center;
+      width: 100%;
+      outline: none;
+    }
+    .print-btn {
+      display: block;
+      margin: 0 auto 30px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background: #007bff;
+      color: #fff;
+      cursor: pointer;
+    }
+    .print-btn:hover {
+      background: #0056b3;
+    }
+    @media print {
+      .print-btn {
+        display: none;
+      }
+      body {
+        background: #fff;
+      }
+      .report-container {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="report-container">
+  <h2>Patient Report</h2>
+
+  <div class="patient-info">
+    <input type="text" placeholder="Patient Name">
+    <input type="text" placeholder="Age">
+    <input type="text" placeholder="Gender">
+    <input type="date" placeholder="Report Date">
+  </div>
+
+  <!-- Blood Sugar -->
+  <h3>Blood Sugar</h3>
+  <table>
+    <tr>
+      <th>Test</th>
+      <th>Result</th>
+      <th>Normal Range</th>
+    </tr>
+    <tr>
+      <td>Fasting</td>
+      <td><input class="test-value" type="text" placeholder="Enter Result"></td>
+      <td>70 – 99 mg/dL</td>
+    </tr>
+    <tr>
+      <td>Postprandial</td>
+      <td><input class="test-value" type="text" placeholder="Enter Result"></td>
+      <td>&lt; 140 mg/dL</td>
+    </tr>
+  </table>
+
+  <!-- Vitamin D -->
+  <h3>Vitamin D</h3>
+  <table>
+    <tr>
+      <th>Test</th>
+      <th>Result</th>
+      <th>Normal Range</th>
+    </tr>
+    <tr>
+      <td>Vitamin D3</td>
+      <td><input class="test-value" type="text" placeholder="Enter Result"></td>
+      <td>30 – 100 ng/mL</td>
+    </tr>
+  </table>
+
+  <!-- Covid Test -->
+  <h3>Covid Test</h3>
+  <table>
+    <tr>
+      <th>Test</th>
+      <th>Result</th>
+      <th>Reference</th>
+    </tr>
+    <tr>
+      <td>RTPCR</td>
+      <td><input class="test-value" type="text" placeholder="Positive / Negative"></td>
+      <td>Positive / Negative</td>
+    </tr>
+    <tr>
+      <td>Antigen</td>
+      <td><input class="test-value" type="text" placeholder="Positive / Negative"></td>
+      <td>Positive / Negative</td>
+    </tr>
+  </table>
+
+  <button class="print-btn" onclick="window.print()">🖨️ Print Report</button>
+</div>
+
+</body>
+</html>

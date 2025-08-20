@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnostic Lab - Billing</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 80%;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    /* Header */
+    .bill-header {
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .bill-header .logo {
+      width: 70px;
+      margin-right: 15px;
+    }
+    .bill-header .hospital-info h2 {
+      margin: 0;
+      font-size: 22px;
+      color: #007bff;
+    }
+    .bill-header .hospital-info p {
+      margin: 2px 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    h3 {
+      text-align: center;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #bill {
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table, th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    td {
+      background: #f9f9f9;
+    }
+
+    .total {
+      text-align: right;
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="bill-header">
+      <img src="https://via.placeholder.com/70" alt="Hospital Logo" class="logo">
+      <div class="hospital-info">
+        <h2>City Care Diagnostic Lab</h2>
+        <p>123, Main Road, Jaipur - 302001</p>
+        <p>Phone: +91-9876543210 | Email: info@citycarelab.com</p>
+      </div>
+    </div>
+
+    <h3>Billing Form</h3>
+    <form id="billingForm">
+      <label>Patient Name</label>
+      <input type="text" id="patientName" required>
+
+      <label>Test Name</label>
+      <input type="text" id="testName" required>
+
+      <label>Amount (₹)</label>
+      <input type="number" id="amount" required>
+
+      <button type="button" onclick="generateBill()">Generate Bill</button>
+      <button type="button" onclick="downloadPDF()">Download PDF</button>
+    </form>
+
+    <div id="bill">
+      <h3>Patient Bill</h3>
+      <table>
+        <tr>
+          <th>Patient Name</th>
+          <td id="bPatientName"></td>
+        </tr>
+        <tr>
+          <th>Test Name</th>
+          <td id="bTestName"></td>
+        </tr>
+        <tr>
+          <th>Amount</th>
+          <td id="bAmount"></td>
+        </tr>
+      </table>
+      <div class="total">Total: ₹<span id="totalAmount"></span></div>
+    </div>
+  </div>
+
+  <script>
+    function generateBill() {
+      const name = document.getElementById("patientName").value;
+      const test = document.getElementById("testName").value;
+      const amount = document.getElementById("amount").value;
+
+      if(name && test && amount){
+        document.getElementById("bPatientName").innerText = name;
+        document.getElementById("bTestName").innerText = test;
+        document.getElementById("bAmount").innerText = "₹" + amount;
+        document.getElementById("totalAmount").innerText = amount;
+        document.getElementById("bill").style.display = "block";
+      }
+    }
+
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.setFontSize(18);
+      doc.text("City Care Diagnostic Lab", 70, 15);
+      doc.setFontSize(12);
+      doc.text("123, Main Road, Jaipur - 302001", 70, 22);
+      doc.text("Phone: +91-9876543210 | Email: info@citycarelab.com", 70, 28);
+
+      doc.setFontSize(16);
+      doc.text("Patient Bill", 90, 40);
+
+      let name = document.getElementById("bPatientName").innerText;
+      let test = document.getElementById("bTestName").innerText;
+      let amount = document.getElementById("totalAmount").innerText;
+
+      doc.setFontSize(12);
+      doc.text("Patient Name: " + name, 20, 55);
+      doc.text("Test Name: " + test, 20, 65);
+      doc.text("Amount: ₹" + amount, 20, 75);
+
+      doc.setFontSize(14);
+      doc.text("Total: ₹" + amount, 20, 90);
+
+      doc.save("Patient_Bill.pdf");
+    }
+  </script>
+
+</body>
+</html>
